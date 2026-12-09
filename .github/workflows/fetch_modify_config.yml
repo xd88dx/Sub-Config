@@ -39,12 +39,13 @@ jobs:
           cp ACL4SSR_Online_MultiCountry.remote.ini ACL4SSR_Online_MultiCountry_base.ini
           patch ACL4SSR_Online_MultiCountry_base.ini diff/patch_acl4ssr_base.diff
 
-      - name: Download rename.js
-        run: |
-          curl -sL https://raw.githubusercontent.com/Keywos/rule/main/rename.js -o rename.remote.js
-          dos2unix rename.remote.js
-          cp rename.remote.js rename.js
-          patch rename.js diff/patch_rename.diff
+      # 上游仓库 Keywos/rule 已删除（2026-12-08 确认 404），暂跳过此步骤
+      # - name: Download rename.js
+      #   run: |
+      #     curl -sL https://raw.githubusercontent.com/Keywos/rule/main/rename.js -o rename.remote.js
+      #     dos2unix rename.remote.js
+      #     cp rename.remote.js rename.js
+      #     patch rename.js diff/patch_rename.diff
 
       - name: Commit changes
         uses: stefanzweifel/git-auto-commit-action@v5
