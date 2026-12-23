@@ -31,8 +31,6 @@ deploy() {
   log "$1"
 
   if [[ -f "$script" ]]; then
-    run_argosbx del 0
-
     bash "$script" >>"$log_file" 2>&1
     local rc=$?
     log "deploy_agsbx.sh 执行完毕, 退出码: $rc"
